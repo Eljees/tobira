@@ -7,7 +7,7 @@
 
 ## Why Tobira?
 
-Information about studying abroad is scattered across many national and institutional sites, and many students don't know where to start. Official portals cover one country or region at a time, but they rarely help students compare options globally or understand the different paths to an international education—including ones that don't require leaving home.
+Information about studying abroad is scattered across many national and institutional sites, and many students don't know where to start. Official portals cover one country or region at a time, but they rarely help students compare options globally or understand the different paths to an international education, including ones that don't require leaving home.
 
 ## Who is it for?
 
