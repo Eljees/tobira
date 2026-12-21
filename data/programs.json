@@ -148,6 +148,86 @@
     "funding": "Partial",
     "deadline": "Varies, check the official website",
     "link": "https://www.studyinnl.org/finances/nl-scholarship"
+  },
+  {
+    "name": "Commonwealth Scholarships (UK)",
+    "type": "scholarship",
+    "country": "United Kingdom",
+    "level": "Master, PhD",
+    "language": "English",
+    "funding": "Full",
+    "deadline": "Varies, check the official website",
+    "link": "https://cscuk.fcdo.gov.uk/"
+  },
+  {
+    "name": "Rhodes Scholarship",
+    "type": "scholarship",
+    "country": "United Kingdom",
+    "level": "Master, PhD",
+    "language": "English",
+    "funding": "Full",
+    "deadline": "Varies, check the official website",
+    "link": "https://www.rhodeshouse.ox.ac.uk/scholarships/the-rhodes-scholarship/"
+  },
+  {
+    "name": "Schwarzman Scholars",
+    "type": "scholarship",
+    "country": "China",
+    "level": "Master",
+    "language": "English",
+    "funding": "Full",
+    "deadline": "Varies, check the official website",
+    "link": "https://www.schwarzmanscholars.org/"
+  },
+  {
+    "name": "Rotary Global Grant Scholarships",
+    "type": "scholarship",
+    "country": "Global",
+    "level": "Master, PhD",
+    "language": "Varies by university",
+    "funding": "Partial",
+    "deadline": "Varies, check the official website",
+    "link": "https://www.rotaryglobalgrant.com/"
+  },
+  {
+    "name": "New Colombo Plan Scholarship Program",
+    "type": "scholarship",
+    "country": "Australia",
+    "level": "Bachelor",
+    "language": "English",
+    "funding": "Partial",
+    "deadline": "Varies, check the official website",
+    "link": "https://www.dfat.gov.au/people-to-people/new-colombo-plan/new-colombo-plan-scholarship-program"
+  },
+  {
+    "name": "Nordplus Higher Education",
+    "type": "exchange",
+    "country": "Nordic & Baltic Region",
+    "level": "Bachelor, Master, PhD",
+    "language": "Varies by university",
+    "funding": "Partial",
+    "deadline": "Varies, check your university",
+    "link": "https://nordplusonline.org/shortcut-to-programmes/nordplus-higher-education/"
+  },
+  {
+    "name": "Boren Awards",
+    "type": "scholarship",
+    "country": "Global",
+    "level": "Bachelor, Master, PhD",
+    "language": "Varies by program",
+    "funding": "Partial",
+    "deadline": "Varies, check the official website",
+    "link": "https://www.borenawards.org/"
+  },
+  {
+    "name": "OAS Academic Scholarships",
+    "type": "scholarship",
+    "country": "Americas",
+    "level": "Bachelor, Master, PhD",
+    "language": "English, Spanish",
+    "funding": "Partial",
+    "deadline": "Varies, check the official website",
+    "link": "http://www.oas.org/en/scholarships/"
   }
 ]
 
