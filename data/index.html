@@ -1,1 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tobira - Study abroad opportunities</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 800px; margin: 0 auto; padding: 20px; background: #f7f7f7; color: #222; }
+    h1 { margin-bottom: 4px; }
+    p.sub { margin-top: 0; color: #555; }
+    input { width: 100%; padding: 12px; font-size: 16px; border: 1px solid #ccc; border-radius: 8px; box-sizing: border-box; }
+    .card { background: white; border-radius: 8px; padding: 16px; margin-top: 12px; border: 1px solid #ddd; }
+    .card h2 { margin: 0 0 8px 0; font-size: 20px; }
+    .tag { display: inline-block; background: #e8eefc; color: #234; padding: 2px 8px; border-radius: 12px; font-size: 13px; margin-right: 6px; }
+    .card p { margin: 4px 0; }
+    a { color: #1a55c4; }
+    #count { margin-top: 12px; color: #555; }
+  </style>
+</head>
+<body>
+  <h1>Tobira 扉 (とびら)</h1>
+  <p class="sub">Find study-abroad programs, exchanges, and scholarships.</p>
 
+  <input id="search" type="text" placeholder="Search: Germany, Master, scholarship...">
+  <p id="count"></p>
+  <div id="results"></div>
+
+  <script>
+    var programs = [];
+
+    function escapeHtml(text) {
+      var div = document.createElement("div");
+      div.textContent = text;
+      return div.innerHTML;
+    }
+
+    function safeLink(url) {
+      return (url.indexOf("https://") === 0 || url.indexOf("http://") === 0) ? url : "#";
+    }
+
+    function show(list) {
+      var html = "";
+      list.forEach(function (p) {
+        html += '<div class="card">' +
+          '<h2>' + escapeHtml(p.name) + '</h2>' +
+          '<span class="tag">' + escapeHtml(p.type) + '</span>' +
+          '<span class="tag">' + escapeHtml(p.country) + '</span>' +
+          '<p><strong>Level:</strong> ' + escapeHtml(p.level) + '</p>' +
+          '<p><strong>Language:</strong> ' + escapeHtml(p.language) + '</p>' +
+          '<p><strong>Funding:</strong> ' + escapeHtml(p.funding) + '</p>' +
+          '<p><strong>Deadline:</strong> ' + escapeHtml(p.deadline) + '</p>' +
+          '<p><a href="' + safeLink(p.link) + '" target="_blank" rel="noopener">Official website</a></p>' +
+          '</div>';
+      });
+      document.getElementById("results").innerHTML = html;
+      document.getElementById("count").textContent = list.length + " result(s)";
+    }
+
+    function filter() {
+      var text = document.getElementById("search").value.toLowerCase();
+      var list = programs.filter(function (p) {
+        return JSON.stringify(p).toLowerCase().indexOf(text) !== -1;
+      });
+      show(list);
+    }
+
+    fetch("data/programs.json")
+      .then(function (r) { return r.json(); })
+      .then(function (data) { programs = data; show(programs); })
+      .catch(function () {
+        document.getElementById("count").textContent = "Could not load the data.";
+      });
+
+    document.getElementById("search").addEventListener("input", filter);
+  </script>
+</body>
+</html>
