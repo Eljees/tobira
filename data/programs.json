@@ -48,5 +48,107 @@
     "funding": "Partial",
     "deadline": "Varies, check your university",
     "link": "https://erasmus-plus.ec.europa.eu"
+  },
+  {
+    "name": "Global Korea Scholarship (GKS)",
+    "type": "scholarship",
+    "country": "South Korea",
+    "level": "Associate, Bachelor, Master, PhD",
+    "language": "Korean, English",
+    "funding": "Full",
+    "deadline": "Varies, check the official website",
+    "link": "https://www.studyinkorea.go.kr/ko/plan/scholarship.do"
+  },
+  {
+    "name": "France Excellence Eiffel Scholarship Program",
+    "type": "scholarship",
+    "country": "France",
+    "level": "Master, PhD",
+    "language": "French, English",
+    "funding": "Partial",
+    "deadline": "Varies, check the official website",
+    "link": "https://www.campusfrance.org/en/france-excellence-eiffel-scholarship-program"
+  },
+  {
+    "name": "Swiss Government Excellence Scholarships",
+    "type": "scholarship",
+    "country": "Switzerland",
+    "level": "Master, PhD, Postdoc",
+    "language": "English, French, German, Italian",
+    "funding": "Full",
+    "deadline": "Varies, check the official website",
+    "link": "https://www.sbfi.admin.ch/en/swiss-government-excellence-scholarships"
+  },
+  {
+    "name": "Chinese Government Scholarship (CSC)",
+    "type": "scholarship",
+    "country": "China",
+    "level": "Bachelor, Master, PhD",
+    "language": "Chinese, English",
+    "funding": "Full",
+    "deadline": "Varies, check the official website",
+    "link": "https://us.china-embassy.gov.cn/eng/lxfw/studyinchina/chinesegovernmentscholarship/"
+  },
+  {
+    "name": "Australia Awards Scholarships",
+    "type": "scholarship",
+    "country": "Australia",
+    "level": "Bachelor, Master, PhD",
+    "language": "English",
+    "funding": "Full",
+    "deadline": "Varies, check the official website",
+    "link": "https://www.dfat.gov.au/people-to-people/australia-awards/australia-awards-scholarships"
+  },
+  {
+    "name": "Gates Cambridge Scholarship",
+    "type": "scholarship",
+    "country": "United Kingdom",
+    "level": "Master, PhD",
+    "language": "English",
+    "funding": "Full",
+    "deadline": "Varies, check the official website",
+    "link": "https://www.gatescambridge.org/"
+  },
+  {
+    "name": "SI Scholarship for Global Professionals",
+    "type": "scholarship",
+    "country": "Sweden",
+    "level": "Master",
+    "language": "English",
+    "funding": "Full",
+    "deadline": "Varies, check the official website",
+    "link": "https://si.se/en/apply/scholarships/swedish-institute-scholarships-for-global-professionals/"
+  },
+  {
+    "name": "Canada Graduate Research Scholarship – Doctoral",
+    "type": "scholarship",
+    "country": "Canada",
+    "level": "PhD",
+    "language": "English, French",
+    "funding": "Partial",
+    "deadline": "Varies, check the official website",
+    "link": "https://www.canada.ca/en/research-coordinating-committee/program-calendar.html"
+  },
+  {
+    "name": "JASSO Student Exchange Support Program",
+    "type": "exchange",
+    "country": "Japan",
+    "level": "Bachelor, Master, PhD",
+    "language": "Japanese, English",
+    "funding": "Partial",
+    "deadline": "Varies, check your university",
+    "link": "https://www.jasso.go.jp/en/ryugaku/scholarship_j/ukeire.html"
+  },
+  {
+    "name": "NL Scholarship",
+    "type": "scholarship",
+    "country": "Netherlands",
+    "level": "Bachelor, Master",
+    "language": "English",
+    "funding": "Partial",
+    "deadline": "Varies, check the official website",
+    "link": "https://www.studyinnl.org/finances/nl-scholarship"
   }
 ]
+
+
