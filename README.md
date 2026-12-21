@@ -1,5 +1,4 @@
-# tobira
-Open-source tool helping students discover study-abroad programs, exchanges, and scholarships
+
 # Tobira 扉 (とびら)
 
 **Tobira** means "door" in Japanese. It's an open-source tool that helps students discover and understand opportunities to internationalize their studies: degree programs, exchanges, and scholarships.
