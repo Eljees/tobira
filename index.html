@@ -3,6 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="Tobira (扉) is an open-source directory of global study-abroad programs, exchanges, and scholarships."
+  />
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23b91c1c'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-size='34' fill='%23ffffff' font-family='sans-serif'%3E%E6%89%89%3C/text%3E%3C/svg%3E"
+  />
   <title>Tobira 扉 — Study Abroad & Scholarships</title>
   <style>
     :root {
@@ -125,6 +134,23 @@
     }
     .card a:hover { text-decoration: underline; }
     .empty { color: var(--muted); grid-column: 1 / -1; }
+    footer {
+      margin-top: 2.5rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.85rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+    footer a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    footer a:hover { text-decoration: underline; }
   </style>
 </head>
 <body>
@@ -142,6 +168,13 @@
       <option value="all">All types</option>
       <option value="scholarship">Scholarship</option>
       <option value="exchange">Exchange</option>
+    </select>
+    <select id="levelFilter">
+      <option value="all">All levels</option>
+      <option value="bachelor">Bachelor</option>
+      <option value="master">Master</option>
+      <option value="phd">PhD</option>
+      <option value="postdoc">Postdoc</option>
     </select>
     <select id="fundingFilter">
       <option value="all">Any funding</option>
@@ -168,6 +201,11 @@
 
   <main id="results">Loading programs...</main>
 
+  <footer>
+    <span>Always verify eligibility, funding, and deadlines directly on the official program portal.</span>
+    <a href="https://github.com/remiou/tobira" target="_blank" rel="noopener noreferrer">GitHub Repo →</a>
+  </footer>
+
   <script>
     const STORAGE_KEY = 'tobira_saved_programs_v1';
     let allPrograms = [];
@@ -179,6 +217,7 @@
     const searchEl = document.getElementById('search');
     const countryEl = document.getElementById('countryFilter');
     const typeEl = document.getElementById('typeFilter');
+    const levelEl = document.getElementById('levelFilter');
     const fundingEl = document.getElementById('fundingFilter');
     const langEl = document.getElementById('langFilter');
     const savedToggleEl = document.getElementById('savedToggle');
@@ -268,23 +307,34 @@
       const q = searchEl.value.toLowerCase().trim();
       const country = countryEl.value.toLowerCase();
       const type = typeEl.value.toLowerCase();
+      const level = levelEl.value.toLowerCase();
       const funding = fundingEl.value.toLowerCase();
       const lang = langEl.value.toLowerCase();
 
       const filtered = allPrograms.filter(p => {
+        const levelText = String(p.level || '').toLowerCase();
         const langText = String(p.language || '').toLowerCase();
         const matchesSearch =
           !q ||
           (p.name || '').toLowerCase().includes(q) ||
           (p.country || '').toLowerCase().includes(q) ||
-          (p.level || '').toLowerCase().includes(q) ||
+          levelText.includes(q) ||
           langText.includes(q);
         const matchesCountry = country === 'all' || (p.country || '').toLowerCase() === country;
         const matchesType = type === 'all' || (p.type || '').toLowerCase() === type;
+        const matchesLevel = level === 'all' || levelText.includes(level);
         const matchesFunding = funding === 'all' || (p.funding || '').toLowerCase().includes(funding);
         const matchesLang = lang === 'all' || langText.includes(lang);
         const matchesSaved = !onlySaved || savedNames.has(p.name);
-        return matchesSearch && matchesCountry && matchesType && matchesFunding && matchesLang && matchesSaved;
+        return (
+          matchesSearch &&
+          matchesCountry &&
+          matchesType &&
+          matchesLevel &&
+          matchesFunding &&
+          matchesLang &&
+          matchesSaved
+        );
       });
 
       render(filtered);
@@ -314,6 +364,7 @@
       searchEl.value = '';
       countryEl.value = 'all';
       typeEl.value = 'all';
+      levelEl.value = 'all';
       fundingEl.value = 'all';
       langEl.value = 'all';
       onlySaved = false;
@@ -332,13 +383,15 @@
         resultsEl.innerHTML = `<p class="empty">Error: ${err.message}</p>`;
       });
 
-    [searchEl, countryEl, typeEl, fundingEl, langEl].forEach(el => {
+    [searchEl, countryEl, typeEl, levelEl, fundingEl, langEl].forEach(el => {
       el.addEventListener('input', applyFilters);
       el.addEventListener('change', applyFilters);
     });
   </script>
 </body>
 </html>
+
+
 
 
 
