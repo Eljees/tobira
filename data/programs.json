@@ -1,1 +1,52 @@
-
+[
+  {
+    "name": "MEXT Scholarship",
+    "type": "scholarship",
+    "country": "Japan",
+    "level": "Bachelor, Master, PhD",
+    "language": "Japanese, English",
+    "funding": "Full",
+    "deadline": "Varies, check the official website",
+    "link": "https://www.studyinjapan.go.jp/en/"
+  },
+  {
+    "name": "Chevening Scholarship",
+    "type": "scholarship",
+    "country": "United Kingdom",
+    "level": "Master",
+    "language": "English",
+    "funding": "Full",
+    "deadline": "Varies, check the official website",
+    "link": "https://www.chevening.org"
+  },
+  {
+    "name": "DAAD Scholarships",
+    "type": "scholarship",
+    "country": "Germany",
+    "level": "Master, PhD",
+    "language": "German, English",
+    "funding": "Partial or full",
+    "deadline": "Varies, check the official website",
+    "link": "https://www.daad.de/en/"
+  },
+  {
+    "name": "Fulbright Program",
+    "type": "scholarship",
+    "country": "United States",
+    "level": "Master, PhD",
+    "language": "English",
+    "funding": "Full",
+    "deadline": "Varies, check the official website",
+    "link": "https://fulbrightprogram.org"
+  },
+  {
+    "name": "Erasmus+",
+    "type": "exchange",
+    "country": "Europe",
+    "level": "Bachelor, Master, PhD",
+    "language": "Varies by university",
+    "funding": "Partial",
+    "deadline": "Varies, check your university",
+    "link": "https://erasmus-plus.ec.europa.eu"
+  }
+]
