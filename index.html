@@ -31,7 +31,7 @@
       display: flex;
       flex-wrap: wrap;
       gap: 0.75rem;
-      margin-bottom: 1.5rem;
+      margin-bottom: 0.75rem;
     }
     .controls input, .controls select {
       padding: 0.6rem 0.75rem;
@@ -41,6 +41,37 @@
       background: var(--card);
     }
     .controls input { flex: 1; min-width: 220px; }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 1.25rem;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    .toolbar-actions {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+    button {
+      padding: 0.45rem 0.75rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--card);
+      color: var(--text);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button:hover { border-color: #9ca3af; }
+    button.active {
+      background: #fee2e2;
+      border-color: var(--accent);
+      color: var(--accent);
+    }
     #results {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
@@ -55,7 +86,23 @@
       flex-direction: column;
       gap: 0.6rem;
     }
+    .card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
     .card h2 { margin: 0; font-size: 1.1rem; }
+    .save-btn {
+      padding: 0.25rem 0.55rem;
+      font-size: 0.78rem;
+      white-space: nowrap;
+    }
+    .save-btn.saved {
+      background: #fef3c7;
+      border-color: #f59e0b;
+      color: #92400e;
+    }
     .tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
     .tag {
       font-size: 0.75rem;
@@ -106,20 +153,58 @@
       <option value="english">English</option>
       <option value="japanese">Japanese</option>
       <option value="german">German</option>
+      <option value="french">French</option>
+      <option value="korean">Korean</option>
     </select>
+  </div>
+
+  <div class="toolbar">
+    <span id="resultCount">Loading programs...</span>
+    <div class="toolbar-actions">
+      <button id="savedToggle" type="button">★ Saved (0)</button>
+      <button id="clearFilters" type="button">Clear filters</button>
+    </div>
   </div>
 
   <main id="results">Loading programs...</main>
 
   <script>
+    const STORAGE_KEY = 'tobira_saved_programs_v1';
     let allPrograms = [];
+    let onlySaved = false;
+    let savedNames = new Set(loadSaved());
 
     const resultsEl = document.getElementById('results');
+    const countEl = document.getElementById('resultCount');
     const searchEl = document.getElementById('search');
     const countryEl = document.getElementById('countryFilter');
     const typeEl = document.getElementById('typeFilter');
     const fundingEl = document.getElementById('fundingFilter');
     const langEl = document.getElementById('langFilter');
+    const savedToggleEl = document.getElementById('savedToggle');
+    const clearFiltersEl = document.getElementById('clearFilters');
+
+    function loadSaved() {
+      try {
+        const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+        return Array.isArray(raw) ? raw : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function persistSaved() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify([...savedNames]));
+      } catch {
+        // Ignore storage errors in restricted browsing modes
+      }
+    }
+
+    function updateSavedButton() {
+      savedToggleEl.textContent = `★ Saved (${savedNames.size})`;
+      savedToggleEl.classList.toggle('active', onlySaved);
+    }
 
     function populateCountries(programs) {
       const countries = [...new Set(
@@ -131,28 +216,49 @@
         countries.map(c => `<option value="${c.toLowerCase()}">${c}</option>`).join('');
     }
 
+    function escapeAttr(value) {
+      return String(value || '')
+        .replace(/&/g, '&amp;')
+        .replace(/"/g, '&quot;')
+        .replace(/</g, '&lt;');
+    }
+
     function render(programs) {
+      updateSavedButton();
+      countEl.textContent = `Showing ${programs.length} of ${allPrograms.length} programs`;
+
       if (programs.length === 0) {
-        resultsEl.innerHTML = '<p class="empty">No matching programs found. Try clearing a filter.</p>';
+        resultsEl.innerHTML = onlySaved
+          ? '<p class="empty">No saved programs match your current filters.</p>'
+          : '<p class="empty">No matching programs found. Try clearing a filter.</p>';
         return;
       }
 
       resultsEl.innerHTML = programs.map(p => {
         const langs = String(p.language || '').split(',').map(s => s.trim()).filter(Boolean);
+        const isSaved = savedNames.has(p.name);
         return `
           <article class="card">
+            <div class="card-top">
+              <h2>${p.name}</h2>
+              <button
+                type="button"
+                class="save-btn ${isSaved ? 'saved' : ''}"
+                data-name="${escapeAttr(p.name)}"
+                aria-pressed="${isSaved}"
+              >${isSaved ? '★ Saved' : '☆ Save'}</button>
+            </div>
             <div class="tags">
               <span class="tag">${p.type || 'Program'}</span>
               ${p.country ? `<span class="tag neutral">${p.country}</span>` : ''}
               ${p.funding ? `<span class="tag neutral">${p.funding}</span>` : ''}
               ${langs.map(l => `<span class="tag neutral">${l}</span>`).join('')}
             </div>
-            <h2>${p.name}</h2>
             <div class="meta">
               ${p.level ? `<strong>Level:</strong> ${p.level}<br>` : ''}
               ${p.deadline ? `<strong>Deadline:</strong> ${p.deadline}` : ''}
             </div>
-            <a href="${p.link}" target="_blank" rel="noopener noreferrer">Official site →</a>
+            <a href="${escapeAttr(p.link)}" target="_blank" rel="noopener noreferrer">Official site →</a>
           </article>
         `;
       }).join('');
@@ -177,11 +283,42 @@
         const matchesType = type === 'all' || (p.type || '').toLowerCase() === type;
         const matchesFunding = funding === 'all' || (p.funding || '').toLowerCase().includes(funding);
         const matchesLang = lang === 'all' || langText.includes(lang);
-        return matchesSearch && matchesCountry && matchesType && matchesFunding && matchesLang;
+        const matchesSaved = !onlySaved || savedNames.has(p.name);
+        return matchesSearch && matchesCountry && matchesType && matchesFunding && matchesLang && matchesSaved;
       });
 
       render(filtered);
     }
+
+    resultsEl.addEventListener('click', event => {
+      const btn = event.target.closest('.save-btn');
+      if (!btn) return;
+      const name = btn.dataset.name;
+      if (!name) return;
+
+      if (savedNames.has(name)) {
+        savedNames.delete(name);
+      } else {
+        savedNames.add(name);
+      }
+      persistSaved();
+      applyFilters();
+    });
+
+    savedToggleEl.addEventListener('click', () => {
+      onlySaved = !onlySaved;
+      applyFilters();
+    });
+
+    clearFiltersEl.addEventListener('click', () => {
+      searchEl.value = '';
+      countryEl.value = 'all';
+      typeEl.value = 'all';
+      fundingEl.value = 'all';
+      langEl.value = 'all';
+      onlySaved = false;
+      applyFilters();
+    });
 
     fetch('./data/programs.json')
       .then(res => res.json())
@@ -191,6 +328,7 @@
         render(allPrograms);
       })
       .catch(err => {
+        countEl.textContent = '0 programs loaded';
         resultsEl.innerHTML = `<p class="empty">Error: ${err.message}</p>`;
       });
 
@@ -201,6 +339,7 @@
   </script>
 </body>
 </html>
+
 
 
 
