@@ -13,7 +13,6 @@
       --accent: #b91c1c;
       --border: #e5e7eb;
     }
-
     * { box-sizing: border-box; }
     body {
       font-family: system-ui, -apple-system, sans-serif;
@@ -24,20 +23,17 @@
       padding: 2rem 1rem;
       line-height: 1.5;
     }
-
     header { margin-bottom: 1.5rem; }
     h1 { margin: 0; font-size: 2rem; }
     h1 span { color: var(--accent); font-weight: 500; }
     .subtitle { color: var(--muted); margin-top: 0.25rem; }
-
     .controls {
       display: flex;
       flex-wrap: wrap;
       gap: 0.75rem;
       margin-bottom: 1.5rem;
     }
-    .controls input,
-    .controls select {
+    .controls input, .controls select {
       padding: 0.6rem 0.75rem;
       border: 1px solid var(--border);
       border-radius: 8px;
@@ -45,13 +41,11 @@
       background: var(--card);
     }
     .controls input { flex: 1; min-width: 220px; }
-
     #results {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
       gap: 1rem;
     }
-
     .card {
       background: var(--card);
       border: 1px solid var(--border);
@@ -62,8 +56,6 @@
       gap: 0.6rem;
     }
     .card h2 { margin: 0; font-size: 1.1rem; }
-    .card p { margin: 0; color: var(--muted); font-size: 0.92rem; }
-
     .tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
     .tag {
       font-size: 0.75rem;
@@ -72,10 +64,10 @@
       background: #fee2e2;
       color: var(--accent);
       font-weight: 600;
+      text-transform: capitalize;
     }
     .tag.neutral { background: #f3f4f6; color: #374151; }
-
-    .meta { font-size: 0.82rem; color: var(--muted); }
+    .meta { font-size: 0.85rem; color: var(--muted); }
     .card a {
       margin-top: auto;
       display: inline-block;
@@ -95,22 +87,22 @@
   </header>
 
   <div class="controls">
-    <input id="search" type="search" placeholder="Search programs (e.g. MEXT, exchange)..." />
+    <input id="search" type="search" placeholder="Search (e.g. Japan, MEXT, Master)..." />
     <select id="typeFilter">
       <option value="all">All types</option>
-      <option value="Scholarship">Scholarship</option>
-      <option value="Exchange">Exchange</option>
-      <option value="Degree">Degree</option>
+      <option value="scholarship">Scholarship</option>
+      <option value="exchange">Exchange</option>
     </select>
     <select id="fundingFilter">
       <option value="all">Any funding</option>
-      <option value="Full">Full</option>
-      <option value="Partial">Partial</option>
+      <option value="full">Full</option>
+      <option value="partial">Partial</option>
     </select>
     <select id="langFilter">
       <option value="all">Any language</option>
-      <option value="English">English</option>
-      <option value="Japanese">Japanese</option>
+      <option value="english">English</option>
+      <option value="japanese">Japanese</option>
+      <option value="german">German</option>
     </select>
   </div>
 
@@ -131,35 +123,44 @@
         return;
       }
 
-      resultsEl.innerHTML = programs.map(p => `
-        <article class="card">
-          <div class="tags">
-            <span class="tag">${p.type}</span>
-            <span class="tag neutral">${p.funding} funding</span>
-            ${p.language.map(l => `<span class="tag neutral">${l}</span>`).join('')}
-          </div>
-          <h2>${p.name}</h2>
-          <p>${p.summary}</p>
-          <div class="meta"><strong>Level:</strong> ${p.level}<br><strong>Deadline:</strong> ${p.deadline}</div>
-          <a href="${p.url}" target="_blank" rel="noopener noreferrer">Official site →</a>
-        </article>
-      `).join('');
+      resultsEl.innerHTML = programs.map(p => {
+        const langs = String(p.language || '').split(',').map(s => s.trim()).filter(Boolean);
+        return `
+          <article class="card">
+            <div class="tags">
+              <span class="tag">${p.type || 'Program'}</span>
+              ${p.country ? `<span class="tag neutral">${p.country}</span>` : ''}
+              ${p.funding ? `<span class="tag neutral">${p.funding}</span>` : ''}
+              ${langs.map(l => `<span class="tag neutral">${l}</span>`).join('')}
+            </div>
+            <h2>${p.name}</h2>
+            <div class="meta">
+              ${p.level ? `<strong>Level:</strong> ${p.level}<br>` : ''}
+              ${p.deadline ? `<strong>Deadline:</strong> ${p.deadline}` : ''}
+            </div>
+            <a href="${p.link}" target="_blank" rel="noopener noreferrer">Official site →</a>
+          </article>
+        `;
+      }).join('');
     }
 
     function applyFilters() {
       const q = searchEl.value.toLowerCase().trim();
-      const type = typeEl.value;
-      const funding = fundingEl.value;
-      const lang = langEl.value;
+      const type = typeEl.value.toLowerCase();
+      const funding = fundingEl.value.toLowerCase();
+      const lang = langEl.value.toLowerCase();
 
       const filtered = allPrograms.filter(p => {
+        const langText = String(p.language || '').toLowerCase();
         const matchesSearch =
-          p.name.toLowerCase().includes(q) ||
-          p.summary.toLowerCase().includes(q) ||
-          p.level.toLowerCase().includes(q);
-        const matchesType = type === 'all' || p.type === type;
-        const matchesFunding = funding === 'all' || p.funding === funding;
-        const matchesLang = lang === 'all' || p.language.includes(lang);
+          !q ||
+          (p.name || '').toLowerCase().includes(q) ||
+          (p.country || '').toLowerCase().includes(q) ||
+          (p.level || '').toLowerCase().includes(q) ||
+          langText.includes(q);
+        const matchesType = type === 'all' || (p.type || '').toLowerCase() === type;
+        const matchesFunding = funding === 'all' || (p.funding || '').toLowerCase().includes(funding);
+        const matchesLang = lang === 'all' || langText.includes(lang);
         return matchesSearch && matchesType && matchesFunding && matchesLang;
       });
 
@@ -172,8 +173,8 @@
         allPrograms = data;
         render(allPrograms);
       })
-      .catch(() => {
-        resultsEl.innerHTML = '<p class="empty">Could not load data/programs.json. Check the file path and JSON syntax.</p>';
+      .catch(err => {
+        resultsEl.innerHTML = `<p class="empty">Error: ${err.message}</p>`;
       });
 
     [searchEl, typeEl, fundingEl, langEl].forEach(el => {
@@ -183,4 +184,5 @@
   </script>
 </body>
 </html>
+
 
