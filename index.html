@@ -88,6 +88,9 @@
 
   <div class="controls">
     <input id="search" type="search" placeholder="Search (e.g. Japan, MEXT, Master)..." />
+    <select id="countryFilter">
+      <option value="all">All countries</option>
+    </select>
     <select id="typeFilter">
       <option value="all">All types</option>
       <option value="scholarship">Scholarship</option>
@@ -113,9 +116,20 @@
 
     const resultsEl = document.getElementById('results');
     const searchEl = document.getElementById('search');
+    const countryEl = document.getElementById('countryFilter');
     const typeEl = document.getElementById('typeFilter');
     const fundingEl = document.getElementById('fundingFilter');
     const langEl = document.getElementById('langFilter');
+
+    function populateCountries(programs) {
+      const countries = [...new Set(
+        programs.map(p => (p.country || '').trim()).filter(Boolean)
+      )].sort((a, b) => a.localeCompare(b));
+
+      countryEl.innerHTML =
+        '<option value="all">All countries</option>' +
+        countries.map(c => `<option value="${c.toLowerCase()}">${c}</option>`).join('');
+    }
 
     function render(programs) {
       if (programs.length === 0) {
@@ -146,6 +160,7 @@
 
     function applyFilters() {
       const q = searchEl.value.toLowerCase().trim();
+      const country = countryEl.value.toLowerCase();
       const type = typeEl.value.toLowerCase();
       const funding = fundingEl.value.toLowerCase();
       const lang = langEl.value.toLowerCase();
@@ -158,10 +173,11 @@
           (p.country || '').toLowerCase().includes(q) ||
           (p.level || '').toLowerCase().includes(q) ||
           langText.includes(q);
+        const matchesCountry = country === 'all' || (p.country || '').toLowerCase() === country;
         const matchesType = type === 'all' || (p.type || '').toLowerCase() === type;
         const matchesFunding = funding === 'all' || (p.funding || '').toLowerCase().includes(funding);
         const matchesLang = lang === 'all' || langText.includes(lang);
-        return matchesSearch && matchesType && matchesFunding && matchesLang;
+        return matchesSearch && matchesCountry && matchesType && matchesFunding && matchesLang;
       });
 
       render(filtered);
@@ -171,18 +187,20 @@
       .then(res => res.json())
       .then(data => {
         allPrograms = data;
+        populateCountries(allPrograms);
         render(allPrograms);
       })
       .catch(err => {
         resultsEl.innerHTML = `<p class="empty">Error: ${err.message}</p>`;
       });
 
-    [searchEl, typeEl, fundingEl, langEl].forEach(el => {
+    [searchEl, countryEl, typeEl, fundingEl, langEl].forEach(el => {
       el.addEventListener('input', applyFilters);
       el.addEventListener('change', applyFilters);
     });
   </script>
 </body>
 </html>
+
 
 
